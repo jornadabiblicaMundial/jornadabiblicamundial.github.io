@@ -30,7 +30,7 @@ function supportBox(preview=''){
  <button class="copy18" onclick="copyPix()">${giftIcon('copy')} Copiar chave Pix</button>`:'<p>As doações via Pix ainda não estão disponíveis.</p>'}
  <div role="status" id="supportStatus"></div>
  ${edition.pix?'<div class="safe">'+giftIcon('safe')+' Confira o destinatário antes de confirmar.</div>':''}
- <button onclick="shareBible()">${giftIcon('share')} Compartilhar Bíblia</button></div>`;
+ <button onclick="shareBible()">${giftIcon('share')} Compartilhar Bíblia</button><button style="margin-top:8px" onclick="shareBible(true)">${giftIcon('share')} Enviar capa com link</button></div>`;
  pop.classList.add('support18');pop.setAttribute('aria-labelledby','donationTitle');
  if(!pop.open){pop.showModal();pop.addEventListener('close',()=>{clearTimeout(supportTimer);pop.classList.remove('support18');pop.removeAttribute('aria-labelledby');previewPeriod='';if(location.hash.startsWith('#apoio'))history.replaceState(null,'',location.pathname+location.search)},{once:true})}
  pop.scrollTop=0;updatePeriod()

@@ -23,7 +23,23 @@ if(k==='about')page(k,'<h1>Sobre a edição</h1><article>Feito Por Jose Willame 
 }
 const high=[];V.forEach((b,k)=>b.forEach((c,j)=>c.forEach((v,i)=>{if(v[3])high.push([k,j,i])})));
 let shelfMode=0;
-async function shareBible(){let url=new URL('.',location.href).href;try{if(navigator.share)await navigator.share({title:'Jornada Bíblica',url});else{await navigator.clipboard.writeText(url);$('supportStatus').textContent='Link copiado'}}catch(e){if(e.name!=='AbortError')$('supportStatus').textContent=url}}
+async function shareBible(withCover=false){
+ const url='https://jornadabiblicamundial.github.io/biblia.html', title='Jornada Bíblica Mundial';
+ const info=$('supportStatus');
+ try{
+ if(withCover){
+ const response=await fetch('./capa-biblia.jpg');
+ if(!response.ok)throw Error();
+ const files=[new File([await response.blob()],'Jornada-Biblica-Mundial.jpg',{type:'image/jpeg'})];
+ const data={files,text:title+' • Leia gratuitamente\n'+url};
+ if(navigator.canShare?.(data)){await navigator.share(data);return}
+ const a=document.createElement('a');a.href='./capa-biblia.jpg';a.download=files[0].name;a.click();
+ info.textContent='Envie a imagem baixada com esta legenda: '+url;
+ try{await navigator.clipboard.writeText(url);info.textContent='Link copiado. Cole na legenda da imagem baixada.'}catch{}
+ }else if(navigator.share)await navigator.share({title,url});
+ else{await navigator.clipboard.writeText(url);info.textContent='Link copiado'}
+ }catch(e){if(e.name!=='AbortError')info.textContent=url}
+}
 function thumb(k){return 'mini/'+B[k].id+'.webp'}
 function art(k){return 'livros/'+B[k].id+'.webp'}
 function volume(k){let b=B[k];return `<button class="volume" onclick="chapters(${k})"><div><img loading="lazy" decoding="async" src="${thumb(k)}" alt=""><b>${String(k+1).padStart(2,'0')}</b></div><strong>${esc(b.name)}</strong><small>${b.count} ${b.count===1?'capítulo':'capítulos'}</small></button>`}
